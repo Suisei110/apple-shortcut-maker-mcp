@@ -1,0 +1,39 @@
+[project]
+name = "apple-shortcut-maker-mcp"
+version = "0.1.0"
+description = "Create Apple Shortcut with AI using MCP"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "suisei110", url = "https://github.com/suisei110"}
+]
+
+dependencies = [
+    "mcp[server]>=1.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.1.0"
+]
+
+[project.scripts]
+apple-shortcut-mcp = "apple_shortcut_mcp.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/apple_shortcut_mcp"]

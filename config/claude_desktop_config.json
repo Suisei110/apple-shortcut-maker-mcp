@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "apple-shortcut-maker": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/PATH/TO/apple-shortcut-maker-mcp",
+        "run",
+        "apple-shortcut-mcp"
+      ]
+    }
+  }
+}
