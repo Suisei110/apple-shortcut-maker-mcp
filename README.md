@@ -40,7 +40,12 @@ cherri --version
 git clone https://github.com/suisei110/apple-shortcut-maker-mcp.git
 cd apple-shortcut-maker-mcp
 
-# Install dependencies
+# Install as package (recommended for direct CLI usage)
+uv pip install -e . --system
+```
+
+Or install dependencies only:
+```bash
 uv sync
 ```
 
@@ -50,6 +55,18 @@ uv sync
 
 Add this to your `claude_desktop_config.json`:
 
+```json
+{
+  "mcpServers": {
+    "Apple Shortcut Maker": {
+      "command": "apple-shortcut-mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+Or using uv (alternative):
 ```json
 {
   "mcpServers": {
@@ -72,14 +89,9 @@ Add to your MCP settings:
 ```json
 {
   "mcpServers": {
-    "apple-shortcut-maker": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "/PATH/TO/apple-shortcut-maker-mcp",
-        "run",
-        "apple-shortcut-mcp"
-      ]
+    "Apple Shortcut Maker": {
+      "command": "apple-shortcut-mcp",
+      "enabled": true
     }
   }
 }
